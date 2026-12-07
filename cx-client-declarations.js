@@ -1407,7 +1407,7 @@ const CP_WHS_CONFIG = {
     //
     toList: function (addEmpty) { return enumToList(this, addEmpty); },
     toEncrypt: function (configName) {
-        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS) { return false; }
+        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS || configName == CP_WHS_SHOP_CONFIG.PARSER_CONFIG) { return false; }
         return true;
     }
 }
@@ -1422,7 +1422,7 @@ const CP_WHS_SHOP_CONFIG = {
     //
     toList: function (addEmpty) { return enumToList(this, addEmpty,); },
     toEncrypt: function (configName) {
-        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS) { return false; }
+        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS || configName == CP_WHS_SHOP_CONFIG.PARSER_CONFIG) { return false; }
         return true;
     }
 }
