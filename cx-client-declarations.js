@@ -297,13 +297,14 @@ const CX_WHS_PROVIDER = {
     MORR: 'morr',
     COSTUK: 'costuk',
     BP: 'bp',
+    GENERIC: 'generic',
     toList: function (addEmpty) {
         return enumToList(this, addEmpty, {
-            BWG: 'BWG Foods', SCP: 'Southern Co-OP', NISA: 'NISA', CRUNCH: 'CrunchTime', MUS: 'Musgraves', VAL: 'Valero', BAR: 'James A Barry & Co Ltd', BUNZL: 'Bunzl Ireland', SYSCO: 'Sysco Ireland', GBI: 'Gala Retail', JH: 'James Hall', CJL: 'CJ Lang', TMS: 'TMS', AQUA: 'Aquavape', MORR: 'Morrisons', COSTUK: 'Cost Cutter UK', BP: 'BP'
+            BWG: 'BWG Foods', SCP: 'Southern Co-OP', NISA: 'NISA', CRUNCH: 'CrunchTime', MUS: 'Musgraves', VAL: 'Valero', BAR: 'James A Barry & Co Ltd', BUNZL: 'Bunzl Ireland', SYSCO: 'Sysco Ireland', GBI: 'Gala Retail', JH: 'James Hall', CJL: 'CJ Lang', TMS: 'TMS', AQUA: 'Aquavape', MORR: 'Morrisons', COSTUK: 'Cost Cutter UK', BP: 'BP', GENERIC: 'Generic Parser'
         });
     },
     getName: function (value) {
-        return enumGetName(this, value, { BWG: 'BWG Foods', SCP: 'Southern Co-OP', NISA: 'NISA', CRUNCH: 'CrunchTime', MUS: 'Musgraves', VAL: 'Valero', BAR: 'James A Barry & Co Ltd', BUNZL: 'Bunzl Ireland', SYSCO: 'Sysco Ireland', GBI: 'Gala Retail', JH: 'James Hall', CJL: 'CJ Lang', TMS: 'TMS', AQUA: 'Aquavape', MORR: 'Morrisons', COSTUK: 'Cost Cutter UK', BP: 'BP' });
+        return enumGetName(this, value, { BWG: 'BWG Foods', SCP: 'Southern Co-OP', NISA: 'NISA', CRUNCH: 'CrunchTime', MUS: 'Musgraves', VAL: 'Valero', BAR: 'James A Barry & Co Ltd', BUNZL: 'Bunzl Ireland', SYSCO: 'Sysco Ireland', GBI: 'Gala Retail', JH: 'James Hall', CJL: 'CJ Lang', TMS: 'TMS', AQUA: 'Aquavape', MORR: 'Morrisons', COSTUK: 'Cost Cutter UK', BP: 'BP', GENERIC: 'Generic Parser' });
     },
 }
 // @@TODO: this should come from sys_provider table
@@ -1402,10 +1403,11 @@ const CP_WHS_CONFIG = {
     FTP_CONFIG: 'FTPConfig',
     EMAIL_CONFIG: 'EmailConfig',
     OCR_OPTIONS: "OCROptions",
+    PARSER_CONFIG: "ParserConfig",
     //
     toList: function (addEmpty) { return enumToList(this, addEmpty); },
     toEncrypt: function (configName) {
-        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS) { return false; }
+        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS || configName == CP_WHS_SHOP_CONFIG.PARSER_CONFIG) { return false; }
         return true;
     }
 }
@@ -1416,10 +1418,11 @@ const CP_WHS_SHOP_CONFIG = {
     FTP_CONFIG: 'FTPConfig',
     EMAIL_CONFIG: 'EmailConfig',
     OCR_OPTIONS: "OCROptions",
+    PARSER_CONFIG: "ParserConfig",
     //
     toList: function (addEmpty) { return enumToList(this, addEmpty,); },
     toEncrypt: function (configName) {
-        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS) { return false; }
+        if (configName == CP_WHS_SHOP_CONFIG.OCR_OPTIONS || configName == CP_WHS_SHOP_CONFIG.PARSER_CONFIG) { return false; }
         return true;
     }
 }

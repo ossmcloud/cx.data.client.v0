@@ -15,6 +15,14 @@ class CRCashBookRender extends RenderBase {
         this.options.allowEdit = this.dataSource.isManual;
         this.options.allowDelete = this.dataSource.isManual;
 
+        if (this.dataSource.isManual) {
+            var cbStatus = await this.dataSource.cx.table(_cxSchema.cr_cb_transaction).lookUp(this.dataSource.cbTranId, _cxSchema.cr_cb_transaction.STATUS);
+            if (cbStatus != _cxConst.CR_CASH_BOOK.STATUS.New && cbStatus != _cxConst.CR_CASH_BOOK.STATUS.Pending) {
+                this.options.allowEdit = false;
+                this.options.allowDelete = false;
+            }
+        }
+
         var depLookUp = null; var subDepLookUp = null; var taxCodeLookUp = null;
         var tranTypeLookUp = null; var tranSubTypeLookUp = null;
 
